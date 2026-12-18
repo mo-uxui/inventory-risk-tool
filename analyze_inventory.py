@@ -12,7 +12,7 @@ def main() -> int:
             reader = csv.DictReader(inventory_file)
             required = {"product_id", "category", "stock_level", "reorder_threshold"}
             if not reader.fieldnames or not required.issubset(reader.fieldnames):
-                print("Error: CSV must include product_id, category, stock_level, stock_level, and reorder_threshold.", file=sys.stderr)
+                print("Error: CSV must include product_id, category, stock_level, and reorder_threshold.", file=sys.stderr)
                 return 2
 
             print("Products needing reorder:")
@@ -37,3 +37,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
