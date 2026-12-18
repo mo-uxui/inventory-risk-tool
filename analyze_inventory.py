@@ -18,8 +18,12 @@ def main() -> int:
             print("Products needing reorder:")
             found = False
             for line_number, row in enumerate(reader, start=2):
+                stock_value = (row.get("stock_level") or "").strip()
+                if not stock_value:
+                    print(f"Warning: missing stock level for {row.get('product_id', '').strip()} on CSV line {line_number}.", file=sys.stderr)
+                    continue
                 try:
-                    stock = int(row["stock_level"].strip())
+                    stock = 0 if stock_value.casefold() == "out of stock" else int(stock_value)
                     threshold = int(row["reorder_threshold"].strip())
                 except (AttributeError, ValueError):
                     print(f"Warning: skipping invalid stock data on CSV line {line_number}.", file=sys.stderr)
